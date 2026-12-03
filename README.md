@@ -15,11 +15,12 @@ Repo: `https://github.com/vanvinh1204/code_design_flutter.git`. Mỗi kit có ve
 | [`industrial_feedback_kit`](./industrial_feedback_kit/) | Flutter package | Có | Phản hồi rung + âm thanh PASS / FAIL / WARNING chuẩn nhà xưởng. |
 | [`industrial_ui_kit`](./industrial_ui_kit/) | Flutter package | Có | `ScanFocusKeeper` (giữ con trỏ quét), `IndustrialStatusBanner` (PASS/FAIL khổ lớn), `ScanFlashOverlay` (chớp màn hình). |
 | [`tspl_printer_kit`](./tspl_printer_kit/) | Dart thuần | Không | Sinh lệnh in tem TSPL (Text, Barcode 1D, QR, Box, Bar) và gửi qua TCP Socket cổng 9100. |
+| [`auth_session_kit`](./auth_session_kit/) | Dart thuần | Không | Giữ Phiên đăng nhập (Access Token, `expiresAt`, `user`) trong bộ nhớ, tự kết thúc khi hết hạn, nhận báo 401, phát sự kiện kết thúc phiên kèm lý do qua một stream. Không gọi HTTP, không ghi đĩa. |
 
 ### Quy tắc kit bắt buộc và kit tùy chọn
 
 - **Bộ chuẩn (bắt buộc)** cho mọi app PDA / quét mã theo chuẩn dự án: `pda_broadcast_kit`, `barcode_parser_kit`, `industrial_feedback_kit`, `industrial_ui_kit`. App mới khai báo đủ bốn kit này ngay từ đầu, kể cả khi chưa dùng hết.
-- **Tùy chọn**: `tspl_printer_kit`, chỉ khai báo khi app có nghiệp vụ in tem nhãn TSPL.
+- **Tùy chọn**: `tspl_printer_kit`, chỉ khai báo khi app có nghiệp vụ in tem nhãn TSPL; `auth_session_kit`, khai báo khi app có đăng nhập theo chuẩn xác thực JWT.
 - App không chép code của kit vào `lib/`; cần sửa kit thì sửa trong repo này và phát hành tag mới (mục 4).
 
 ### Yêu cầu SDK tối thiểu
@@ -29,13 +30,13 @@ Repo: `https://github.com/vanvinh1204/code_design_flutter.git`. Mỗi kit có ve
 | Dart SDK | `^3.12.0` |
 | Flutter | `>=3.44.0` (các kit phụ thuộc `flutter`) |
 
-Hai kit Dart thuần (`barcode_parser_kit`, `tspl_printer_kit`) chỉ cần Dart; ba kit còn lại cần Flutter. Nâng SDK tối thiểu là thay đổi **minor** của kit và phải ghi vào CHANGELOG.
+Ba kit Dart thuần (`barcode_parser_kit`, `tspl_printer_kit`, `auth_session_kit`) chỉ cần Dart; ba kit còn lại cần Flutter. Nâng SDK tối thiểu là thay đổi **minor** của kit và phải ghi vào CHANGELOG.
 
 ---
 
 ## 2. Khai báo trong `pubspec.yaml` của app
 
-Luôn ghim theo **tag** bằng `git:` + `path:` + `ref:` (mục 4 chuẩn dự án). Tag hiện tại của từng kit: `pda_broadcast_kit-v0.2.1`, `barcode_parser_kit-v0.1.0`, `industrial_feedback_kit-v0.1.0`, `industrial_ui_kit-v0.1.0`, `tspl_printer_kit-v0.1.0`.
+Luôn ghim theo **tag** bằng `git:` + `path:` + `ref:` (mục 4 chuẩn dự án). Tag hiện tại của từng kit: `pda_broadcast_kit-v0.2.1`, `barcode_parser_kit-v0.1.0`, `industrial_feedback_kit-v0.1.0`, `industrial_ui_kit-v0.1.0`, `tspl_printer_kit-v0.1.0`, `auth_session_kit-v0.1.0`.
 
 ```yaml
 dependencies:
@@ -70,6 +71,13 @@ dependencies:
   #     url: https://github.com/vanvinh1204/code_design_flutter.git
   #     path: tspl_printer_kit
   #     ref: tspl_printer_kit-v0.1.0
+
+  # Tùy chọn: chỉ khi app có đăng nhập (chuẩn xác thực JWT)
+  # auth_session_kit:
+  #   git:
+  #     url: https://github.com/vanvinh1204/code_design_flutter.git
+  #     path: auth_session_kit
+  #     ref: auth_session_kit-v0.1.0
 ```
 
 ### Sửa kit song song với app: `pubspec_overrides.yaml`
