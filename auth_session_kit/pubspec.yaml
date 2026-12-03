@@ -1,0 +1,12 @@
+name: auth_session_kit
+# description must stay ASCII: pub on Windows decodes `git show` output with the system code page.
+description: "Pure Dart in-memory login session holder for PDA apps: access token, expiry timer and a stream of session-end events (expired, rejected, logged out)."
+version: 0.1.0
+publish_to: "none"
+
+environment:
+  sdk: ^3.12.0
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^5.0.0
